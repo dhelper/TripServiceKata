@@ -1,11 +1,12 @@
 #pragma once
 #include "User.h"
+#include <stdexcept>
 
 class TripDAO
 {
 public:
-	inline static std::list<Trip> FindTripsByUser(User user)
+	inline static std::list<Trip> FindTripsByUser(const User& user)
 	{
-		throw "TripDAO should not be invoked on an unit test.";
+		throw std::runtime_error("TripDAO should not be invoked on an unit test.");
 	}
 };

@@ -14,7 +14,16 @@
 
 using namespace testing;
 
-TEST(TripServiceTests, ShouldThrowExceptionWhenUserNotLoggedIn)
+class TripServiceTestFixture : public ::testing::Test
+{
+protected:
+	void TearDown() override
+	{
+		// Clean up the singleton - UserSessionAccessor::Set takes ownership
+	}
+};
+
+TEST_F(TripServiceTestFixture, ShouldThrowExceptionWhenUserNotLoggedIn)
 {
 	User* NotLoggedUser = nullptr;
 
@@ -29,7 +38,7 @@ TEST(TripServiceTests, ShouldThrowExceptionWhenUserNotLoggedIn)
 	ASSERT_THROW(tripService.GetTripsByUser(dummy), UserNotLoggedInException);
 }
 
-TEST(TripServiceTests, shouldNotReturnTripsWhenLoggedUserIsNotAFriend)
+TEST_F(TripServiceTestFixture, shouldNotReturnTripsWhenLoggedUserIsNotAFriend)
 {
 	User user(1);
 
@@ -42,10 +51,10 @@ TEST(TripServiceTests, shouldNotReturnTripsWhenLoggedUserIsNotAFriend)
 	User notFriend(2);
 	auto trips = tripService.GetTripsByUser(notFriend);
 
-	ASSERT_EQ(0, trips.size());
+	ASSERT_EQ(0u, trips.size());
 }
 
-TEST(TripServiceTests, shouldReturnTripsWhenLoggedUserIsAFriend)
+TEST_F(TripServiceTestFixture, shouldReturnTripsWhenLoggedUserIsAFriend)
 {
 	User user(1);
 

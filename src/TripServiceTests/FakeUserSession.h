@@ -6,8 +6,8 @@
 class FakeUserSession : public UserSession
 {
 public:
-	FakeUserSession(){}
+	FakeUserSession() {}
 
-	MOCK_METHOD1(IsUserLoggedIn, bool(User));
-	MOCK_METHOD0(GetLoggedUser, User*());
+	MOCK_METHOD(bool, IsUserLoggedIn, (const User& user), (override));
+	MOCK_METHOD(User*, GetLoggedUser, (), (override));
 };
