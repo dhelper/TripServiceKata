@@ -1,6 +1,7 @@
 #pragma once
 #include "Trip.h"
 #include <list>
+#include <algorithm>
 #include "UserNotLoggedInException.h"
 #include "UserSession.h"
 #include "TripDAO.h"
@@ -11,34 +12,29 @@ template<class T>
 class TripService
 {
 public:
-	static std::list<Trip> GetTripsByUser(User user);
-
+	static std::list<Trip> GetTripsByUser(const User& user);
 };
 
 template<class T>
-std::list<Trip> TripService<T>::GetTripsByUser(User user)
+std::list<Trip> TripService<T>::GetTripsByUser(const User& user)
 {
-	std::list<Trip> triplist;
 	User* loggedUser = UserSession::GetInstance()->GetLoggedUser();
-	bool isFriend = false;
-	if (loggedUser)
-	{
-		for (auto i = user.GetFriends().begin(); i != user.GetFriends().end(); ++i)
-		{
-			if (*i == *loggedUser)
-			{
-				isFriend = true;
-				break;
-			}
-		}
-		if (isFriend)
-		{
-			triplist = T::FindTripsByUser(user);
-		}
-		return triplist;
-	}
-	else
+
+	if (!loggedUser)
 	{
 		throw UserNotLoggedInException();
 	}
+
+	const auto& friends = user.GetFriends();
+	bool isFriend = std::any_of(friends.begin(), friends.end(),
+		[&loggedUser](const User& friendUser) {
+			return friendUser == *loggedUser;
+		});
+
+	if (isFriend)
+	{
+		return T::FindTripsByUser(user);
+	}
+
+	return {};
 }

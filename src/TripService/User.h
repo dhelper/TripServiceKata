@@ -1,18 +1,21 @@
 #pragma once
 #include <list>
+#include <algorithm>
 #include "Trip.h"
 
 class User
 {
 public:
-	inline User(int _id) :id(_id) {};
+	explicit User(int _id) : id(_id) {}
 
-	inline std::list<User>& GetFriends() { return friends; }
-	inline void AddFriend(User user) { friends.push_back(user); }
-	inline std::list<Trip>& Trips() { return trips; }
-	inline void AddTrip(Trip trip) { trips.push_back(trip); }
+	const std::list<User>& GetFriends() const { return friends; }
+	void AddFriend(const User& user) { friends.push_back(user); }
+	const std::list<Trip>& Trips() const { return trips; }
+	void AddTrip(const Trip& trip) { trips.push_back(trip); }
 
-	inline bool operator==(User& other) { return (other.id == id); }
+	bool operator==(const User& other) const { return (other.id == id); }
+	bool operator!=(const User& other) const { return !(*this == other); }
+
 private:
 	int id;
 	std::list<Trip> trips;

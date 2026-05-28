@@ -7,7 +7,7 @@
 class FakeTripsDAO
 {
 public:
-	static std::list<Trip> FindTripsByUser(User user)
+	static std::list<Trip> FindTripsByUser(const User& user)
 	{
 		return user.Trips();
 	}

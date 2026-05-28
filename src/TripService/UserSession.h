@@ -1,5 +1,6 @@
 #pragma once
 #include "User.h"
+#include <stdexcept>
 
 class FakeUserSession;
 class UserSessionAccessor;
@@ -18,19 +19,22 @@ public:
 		return instance;
 	}
 
-	virtual bool IsUserLoggedIn(User user)
+	virtual bool IsUserLoggedIn(const User& user)
 	{
-		throw "UserSession.IsUserLoggedIn() should not be called in an unit test";
+		throw std::runtime_error("UserSession.IsUserLoggedIn() should not be called in an unit test");
 	}
 
 	virtual User* GetLoggedUser()
 	{
-		throw "UserSession.GetLoggedUser() should not be called in an unit test";
+		throw std::runtime_error("UserSession.GetLoggedUser() should not be called in an unit test");
 	}
 
+	virtual ~UserSession() = default;
+
+protected:
+	UserSession() {}
+
 private:
-	UserSession() {};
-	~UserSession() = default;
 	UserSession(const UserSession& src) = delete;
 	UserSession& operator=(const UserSession& rhs) = delete;
 
